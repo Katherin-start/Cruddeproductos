@@ -1,10 +1,10 @@
-const API = "http://localhost:4000/productos";
+const API = "https://cruddeproductos.onrender.com/productos";
 let editando = null;
 
 const form = document.getElementById("form");
 const lista = document.getElementById("lista");
 
-// GUARDAR / EDITAR
+
 form.addEventListener("submit", async e => {
     e.preventDefault();
 
@@ -35,7 +35,7 @@ form.addEventListener("submit", async e => {
     cargar();
 });
 
-// CARGAR PRODUCTOS
+
 async function cargar() {
     const res = await fetch(API);
     const datos = await res.json();
@@ -57,7 +57,7 @@ async function cargar() {
     });
 }
 
-// ELIMINAR
+
 async function eliminar(id) {
     if (confirm("¿Eliminar producto?")) {
         await fetch(`${API}/${id}`, { method: "DELETE" });
@@ -65,7 +65,7 @@ async function eliminar(id) {
     }
 }
 
-// EDITAR (🔥 AHORA SÍ FUNCIONA COMPLETO)
+
 async function editar(id) {
     const res = await fetch(`${API}/${id}`);
     const p = await res.json();
